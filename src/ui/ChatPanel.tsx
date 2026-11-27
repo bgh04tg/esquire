@@ -6,6 +6,9 @@ import { ChatMessage, ChatMode, LIMITS, gameContext } from '../chat/prompt';
 import type { GameState } from '../engine/engine';
 import type { Device } from './settings';
 
+// 웹에서는 같은 사이트의 /api/chat, 안드로이드 앱에서는 빌드 때 지정한 Vercel 주소를 부른다
+const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/$/, '') ?? '';
+
 interface Shown extends ChatMessage {
   source?: 'ai' | 'offline' | 'error';
 }
@@ -75,7 +78,7 @@ export function ChatPanel({
     try {
       const ctrl = new AbortController();
       const timer = window.setTimeout(() => ctrl.abort(), 25000);
-      const res = await fetch('/api/chat', {
+      const res = await fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(payload),

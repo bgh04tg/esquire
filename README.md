@@ -26,6 +26,12 @@
 - 키는 서버에만 있고 브라우저로 보내지 않는다. 모델 기본값은 `gemini-3.5-flash-lite`(무료: 분당 15회·하루 500회)이며, `GEMINI_MODEL`로 바꿀 수 있다. 무료 한도는 AI Studio의 비율 제한 화면에서 확인.
 - 무료 등급은 대화 내용이 Google 서비스 개선에 쓰일 수 있고 사용량 제한(429)이 있다.
 
+## 안드로이드 앱 (APK)
+- `main`에 코드가 올라가면 GitHub Actions(`.github/workflows/android.yml`)가 Capacitor로 APK를 빌드해 Releases의 `android-latest`에 올린다.
+- 앱 안에 웹 빌드가 들어 있어 오프라인에서도 플레이할 수 있고, AI 도우미만 Vercel 서버(`https://esquire-opal.vercel.app/api/chat`)를 부른다.
+- 직접 빌드: `npm run build && npx cap add android && npx capacitor-assets generate --android && cd android && ./gradlew assembleDebug` (JDK 21, Android SDK 필요)
+- 지금은 테스트용 디버그 서명이다. Play 스토어에 올리려면 릴리스 키로 서명한 AAB가 필요하다.
+
 ## 실행
 ```bash
 npm install
