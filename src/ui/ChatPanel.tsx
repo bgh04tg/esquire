@@ -19,7 +19,7 @@ const SUGGEST: Record<ChatMode, string[]> = {
 };
 
 const GREETING: Record<ChatMode, string> = {
-  rules: '안녕하세요! 에스콰이어 룰이 궁금하면 뭐든 물어보세요.',
+  rules: '안녕하세요! 어콰이어 룰이 궁금하면 뭐든 물어보세요.',
   coach: '지금 보드와 내 손패·주식을 보고 다음 수를 같이 고민해 드릴게요. (남의 손패나 비공개 정보는 보지 않아요)',
 };
 

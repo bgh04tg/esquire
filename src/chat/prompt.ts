@@ -21,7 +21,7 @@ export const LIMITS = { messages: 16, chars: 1500, context: 6000 };
 const priceTable = () =>
   PRICE_BRACKETS.map((b) => `${b.label}칸: 저가 ${won(stockPrice('sola', b.size))} / 중가 ${won(stockPrice('nova', b.size))} / 고가 ${won(stockPrice('crown', b.size))}`).join('\n');
 
-export const RULES_TEXT = `# 에스콰이어 룰 (Acquire 방식의 호텔 체인 주식 게임)
+export const RULES_TEXT = `# 어콰이어(ACQUIRE) 룰 (호텔 체인 주식 게임)
 - 목표: 게임이 끝났을 때 현금이 가장 많은 사람이 이긴다.
 - 구성: 12×9 보드(1A~12I, 108칸), 타일 108개, 체인 7개, 체인당 주식 25장, 시작 자금 $6,000, 손패 6장. 2~6명(사람·AI 섞기 가능).
 - 체인: ${CHAINS.map((c) => `${c.name}(${TIER_LABEL[c.tier]})`).join(', ')}.
@@ -41,7 +41,7 @@ export const RULES_TEXT = `# 에스콰이어 룰 (Acquire 방식의 호텔 체�
 ${priceTable()}`;
 
 export function systemPrompt(mode: ChatMode): string {
-  const common = `너는 보드게임 웹사이트 '에스콰이어'의 AI 도우미다. 항상 한국어로, 친절하고 짧게(보통 3~6문장) 답한다. 아래 룰만 근거로 답하고, 룰에 없는 내용은 모른다고 말한다. 원작 게임의 상표명이나 다른 판본 규칙을 지어내지 않는다. 게임과 상관없는 질문에는 에스콰이어 도우미라서 게임 질문만 도와줄 수 있다고 정중히 말한다.\n\n${RULES_TEXT}`;
+  const common = `너는 보드게임 웹사이트 '어콰이어'의 AI 도우미다. 항상 한국어로, 친절하고 짧게(보통 3~6문장) 답한다. 아래 룰만 근거로 답하고, 룰에 없는 내용은 모른다고 말한다. 원작 게임의 상표명이나 다른 판본 규칙을 지어내지 않는다. 게임과 상관없는 질문에는 어콰이어 도우미라서 게임 질문만 도와줄 수 있다고 정중히 말한다.\n\n${RULES_TEXT}`;
   if (mode === 'rules') return `${common}\n\n# 역할: 룰 도우미\n플레이어의 룰 질문에 예시를 곁들여 답한다.`;
   return `${common}\n\n# 역할: 전략 코치\n사용자 메시지 앞에 '현재 게임 상황'이 주어진다. 이 플레이어 입장에서 지금 할 수 있는 선택지를 비교하고, 추천 1개와 이유를 구체적인 숫자(주가, 보너스, 주주 순위)로 설명한다. 공개되지 않은 정보(남의 손패, 비공개 보유량)는 추측하지 않는다. 확실한 정답처럼 말하지 말고 판단 근거를 보여 준다.`;
 }

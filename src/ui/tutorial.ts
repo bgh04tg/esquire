@@ -80,7 +80,7 @@ const myChainName = (s: GameState) => {
 
 export const TUTORIAL_STEPS: TutorialStep[] = [
   {
-    title: '에스콰이어에 오신 걸 환영해요',
+    title: '어콰이어에 오신 걸 환영해요',
     body: () =>
       '게임이 끝났을 때 현금이 가장 많은 사람이 이겨요. 타일을 놓아 호텔 체인을 만들고, 커질 체인의 주식을 미리 사 두었다가 합병 때 보너스를 받는 게임이에요. 5분이면 끝나요.',
     manual: true,

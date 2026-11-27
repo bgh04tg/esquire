@@ -142,8 +142,8 @@ export function Logo({ small }: { small?: boolean }) {
         <rect x="14.5" y="14" width="3" height="3" fill="#0c1324" />
       </svg>
       <span>
-        에스콰이어
-        {!small && <span className="ml-2 align-middle text-xs font-normal tracking-[0.3em] text-gold-400">ESQUIRE</span>}
+        어콰이어
+        {!small && <span className="ml-2 align-middle text-xs font-normal tracking-[0.3em] text-gold-400">ACQUIRE</span>}
       </span>
     </span>
   );

@@ -4,7 +4,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 // AI 도우미만 인터넷으로 Vercel 서버(/api/chat)를 부른다. (빌드 때 VITE_API_BASE로 주소 지정)
 const config: CapacitorConfig = {
   appId: 'com.bgh04tg.esquire',
-  appName: '에스콰이어',
+  appName: '어콰이어',
   webDir: 'dist',
   backgroundColor: '#070b16',
   android: { backgroundColor: '#070b16' },

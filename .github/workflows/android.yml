@@ -61,6 +61,6 @@ jobs:
         run: |
           gh release delete android-latest --yes --cleanup-tag || true
           gh release create android-latest esquire.apk \
-            --title "에스콰이어 안드로이드 앱 (최신)" \
+            --title "어콰이어 안드로이드 앱 (최신)" \
             --notes "main 브랜치 ${GITHUB_SHA::7} 빌드. 휴대폰에서 esquire.apk를 받아 설치하세요. (테스트용 디버그 서명)" \
             --target "$GITHUB_SHA"
