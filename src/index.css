@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --color-ink-950: #070b16;
+  --color-ink-900: #0c1324;
+  --color-ink-850: #111a30;
+  --color-ink-800: #17223c;
+  --color-ink-700: #22304f;
+  --color-ink-600: #33456b;
+  --color-gold-300: #f6dc9b;
+  --color-gold-400: #eac66b;
+  --color-gold-500: #d4a843;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink-950);
+  color: #e5e7eb;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #33456b transparent;
+}
+
+@keyframes pop-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.pop-in {
+  animation: pop-in 0.2s ease-out;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.sheet-up {
+  animation: sheet-up 0.22s ease-out;
+}
+
+
+/* ---------- 이벤트 팝업 애니메이션 ---------- */
+@keyframes ev-in {
+  0% { transform: translateY(-14px) scale(0.92); opacity: 0; }
+  60% { transform: translateY(2px) scale(1.02); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+.ev-in { animation: ev-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+
+@keyframes ev-spin-in {
+  0% { transform: scale(0) rotate(-120deg); }
+  70% { transform: scale(1.15) rotate(8deg); }
+  100% { transform: none; }
+}
+.ev-spin-in { animation: ev-spin-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+@keyframes ev-burst {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.ev-burst { animation: ev-burst 0.9s ease-out 0.25s both; }
+
+@keyframes ev-absorb {
+  0% { transform: none; opacity: 1; }
+  100% { transform: translateX(var(--dx, -96px)) scale(0.3); opacity: 0; }
+}
+.ev-absorb { animation: ev-absorb 0.7s cubic-bezier(0.6, 0, 0.4, 1) both; }
+
+@keyframes ev-pulse {
+  0%, 55% { transform: none; box-shadow: 0 0 0 0 rgba(234, 198, 107, 0); }
+  75% { transform: scale(1.22); box-shadow: 0 0 0 10px rgba(234, 198, 107, 0.25); }
+  100% { transform: none; box-shadow: 0 0 0 0 rgba(234, 198, 107, 0); }
+}
+.ev-pulse { animation: ev-pulse 1.6s ease-out both; }
+
+@keyframes ev-fade-late {
+  0%, 60% { opacity: 1; }
+  100% { opacity: 0.15; }
+}
+.ev-fade-late { animation: ev-fade-late 1.4s both; }
+
+@keyframes ev-rise {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.ev-rise { animation: ev-rise 0.35s ease-out both; }
+
+@keyframes ev-coin {
+  0% { transform: translateY(6px) scale(0.6); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-26px) scale(1); opacity: 0; }
+}
+.ev-coin { color: #eac66b; animation: ev-coin 1s ease-out both; }
+
+@keyframes ev-stamp {
+  0% { transform: scale(2.4) rotate(-12deg); opacity: 0; }
+  60% { transform: scale(0.9) rotate(-6deg); opacity: 1; }
+  100% { transform: rotate(-6deg); opacity: 1; }
+}
+.ev-stamp { animation: ev-stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.3s both; }
+
+@keyframes ev-progress {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+.ev-progress { animation-name: ev-progress; animation-timing-function: linear; animation-fill-mode: both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-in, .ev-spin-in, .ev-burst, .ev-absorb, .ev-pulse, .ev-fade-late, .ev-rise, .ev-coin, .ev-stamp,
+  .pop-in,
+  .sheet-up {
+    animation: none;
+  }
+}
