@@ -1,6 +1,6 @@
 // 서버 쪽 챗봇 처리: 요청 검사 → Gemini 호출 → 답변.
 // API 키는 서버 환경변수(GEMINI_API_KEY)에만 두고 브라우저로 보내지 않는다.
-import { ChatRequest, LIMITS, systemPrompt } from './prompt';
+import { ChatRequest, LIMITS, systemPrompt } from './prompt.js';
 
 // 무료 등급 한도가 가장 넉넉한 텍스트 모델 (2026-11 AI Studio 기준 분당 15회, 하루 500회)
 export const DEFAULT_MODEL = 'gemini-3.5-flash-lite';

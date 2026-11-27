@@ -21,7 +21,7 @@ import {
   tileRow,
   won,
   josa,
-} from './constants';
+} from './constants.js';
 
 export type RuleSet = 'classic' | 'tycoon';
 export type Difficulty = 'easy' | 'normal' | 'hard';

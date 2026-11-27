@@ -1,6 +1,6 @@
 // 챗봇에 주는 지시문과 게임 상황 요약. 서버(api/chat.ts)와 화면이 함께 쓴다.
-import { CHAINS, CHAIN_BY_ID, CHAIN_IDS, PRICE_BRACKETS, SAFE_SIZE, TIER_LABEL, stockPrice, tileLabel, won } from '../engine/constants';
-import { GameState, actingPlayer, bonusAmounts, canDeclareEnd, chainSizes, describeTile, isPlayable } from '../engine/engine';
+import { CHAINS, CHAIN_BY_ID, CHAIN_IDS, PRICE_BRACKETS, SAFE_SIZE, TIER_LABEL, stockPrice, tileLabel, won } from '../engine/constants.js';
+import { GameState, actingPlayer, bonusAmounts, canDeclareEnd, chainSizes, describeTile, isPlayable } from '../engine/engine.js';
 
 export type ChatMode = 'rules' | 'coach';
 
